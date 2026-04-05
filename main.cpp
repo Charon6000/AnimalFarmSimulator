@@ -6,6 +6,6 @@ using namespace std;
 
 int main()
 {
-    cout<<"Initizlized!!!"<<endl;
+    cout<<"Initialized!!!"<<endl;
     return 0;
 }
