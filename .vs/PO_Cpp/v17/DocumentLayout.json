@@ -3,8 +3,24 @@
   "WorkspaceRootPath": "C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{84407237-0347-46D4-9E5B-D397838E3B3B}|PO_Cpp\\PO_Cpp.vcxproj|C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\PO_Cpp\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{84407237-0347-46D4-9E5B-D397838E3B3B}|PO_Cpp\\PO_Cpp.vcxproj|solutionrelative:PO_Cpp\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\includes\\WinManager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:includes\\WinManager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\includes\\WIN.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:includes\\WIN.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\src\\WinManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\WinManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\src\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\src\\WIN.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\WIN.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -13,20 +29,78 @@
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedWidth": 200,
+          "DockedWidth": 151,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "main.cpp",
+              "DocumentMoniker": "C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\src\\main.cpp",
+              "RelativeDocumentMoniker": "src\\main.cpp",
+              "ToolTip": "C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\src\\main.cpp",
+              "RelativeToolTip": "src\\main.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-04-11T11:49:37.127Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "WinManager.h",
+              "DocumentMoniker": "C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\includes\\WinManager.h",
+              "RelativeDocumentMoniker": "includes\\WinManager.h",
+              "ToolTip": "C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\includes\\WinManager.h",
+              "RelativeToolTip": "includes\\WinManager.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-04-11T11:59:41.913Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "WIN.cpp",
+              "DocumentMoniker": "C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\src\\WIN.cpp",
+              "RelativeDocumentMoniker": "src\\WIN.cpp",
+              "ToolTip": "C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\src\\WIN.cpp",
+              "RelativeToolTip": "src\\WIN.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-04-11T11:50:36.312Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedWidth": 249,
           "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "main.cpp",
-              "DocumentMoniker": "C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\PO_Cpp\\main.cpp",
-              "RelativeDocumentMoniker": "PO_Cpp\\main.cpp",
-              "ToolTip": "C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\PO_Cpp\\main.cpp",
-              "RelativeToolTip": "PO_Cpp\\main.cpp",
-              "ViewState": "AgIAAAcAAAAAAAAAAAAhwCMAAABgAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "WIN.h",
+              "DocumentMoniker": "C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\includes\\WIN.h",
+              "RelativeDocumentMoniker": "includes\\WIN.h",
+              "ToolTip": "C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\includes\\WIN.h",
+              "RelativeToolTip": "includes\\WIN.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-04-11T11:50:56.015Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "WinManager.cpp",
+              "DocumentMoniker": "C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\src\\WinManager.cpp",
+              "RelativeDocumentMoniker": "src\\WinManager.cpp",
+              "ToolTip": "C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\src\\WinManager.cpp",
+              "RelativeToolTip": "src\\WinManager.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-04-11T10:37:58.816Z",
+              "WhenOpened": "2026-04-11T11:59:45.753Z",
               "EditorCaption": ""
             }
           ]

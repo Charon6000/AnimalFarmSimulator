@@ -1,0 +1,39 @@
+#include "WinManager.h"
+#include "WIN.h"
+#include <cstdlib>
+
+WinManager::WinManager(int height, int width): height(height), width(width)
+{
+    setMainWindow();
+
+    infoWin = new WIN(this, 0, 0 , height/2, width);
+    wbkgd(infoWin->window, COLOR_PAIR(infoColor));
+
+    playWin = new WIN(this, 0, height/2 , height/2, width);
+    wbkgd(playWin->window, COLOR_PAIR(playColor));
+
+}
+
+void WinManager::setMainWindow()
+{
+    //checking inicialization of the window (ncurses)
+    if (!(this->mainWin = initscr()))
+    {
+        //showing error
+        fprintf(stderr, "Error while initializing ncurses!");
+        exit(1);
+    }
+
+    start_color();// turns on the colors in terminal
+
+    //define ncurses colors
+    init_pair(this->mainColor, COLOR_WHITE, COLOR_BLACK);
+    init_pair(this->infoColor, COLOR_BLUE, COLOR_WHITE);
+    init_pair(this->playColor, COLOR_GREEN, COLOR_WHITE);
+
+    //makes input invisible
+    noecho();
+
+    //makes cursor invisible
+    curs_set(0);
+}
