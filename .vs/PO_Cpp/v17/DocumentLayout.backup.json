@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{84407237-0347-46D4-9E5B-D397838E3B3B}|PO_Cpp\\PO_Cpp.vcxproj|C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\PO_Cpp\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{84407237-0347-46D4-9E5B-D397838E3B3B}|PO_Cpp\\PO_Cpp.vcxproj|solutionrelative:PO_Cpp\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "main.cpp",
+              "DocumentMoniker": "C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\PO_Cpp\\main.cpp",
+              "RelativeDocumentMoniker": "PO_Cpp\\main.cpp",
+              "ToolTip": "C:\\Users\\huber\\Pulpit\\Projekt_PO\\PO_Cpp\\PO_Cpp\\main.cpp",
+              "RelativeToolTip": "PO_Cpp\\main.cpp",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAhwCMAAABOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-04-11T10:37:58.816Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
