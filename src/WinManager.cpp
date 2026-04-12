@@ -37,3 +37,10 @@ void WinManager::setMainWindow()
     //makes cursor invisible
     curs_set(0);
 }
+
+WinManager::~WinManager()
+{
+    delwin(infoWin->window);
+    delwin(playWin->window);
+    endwin();
+}

@@ -17,3 +17,8 @@ WIN::WIN(WinManager* parent, int x, int y, int height, int width)
     werase(this->window);
     wrefresh(parent->mainWin);
 }
+
+WIN::~WIN()
+{
+    delwin(this->window);
+}

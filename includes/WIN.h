@@ -10,4 +10,5 @@ public:
     int x, y, width, height, color;
 
     WIN(WinManager* parent, int x, int y, int height, int width);
+    ~WIN();
 };

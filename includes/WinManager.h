@@ -11,8 +11,8 @@ class WinManager{
     WIN* infoWin;
     WIN* playWin;
     const int mainColor = 1, infoColor = 2, playColor = 3;
-
     void setMainWindow();
     
     WinManager(int height, int width);
+    ~WinManager();
 };
