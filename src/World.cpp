@@ -21,10 +21,10 @@ void World::nextTurn()
 void World::drawWorld()
 {
     // rysuje każdy organizm z listy 
-    // for(auto o : organisms)
-    // {
-    //     o->draw(this);
-    // }
+    for(auto o : organisms)
+    {
+        o->draw(this);
+    }
 }
 
 World::~World()
