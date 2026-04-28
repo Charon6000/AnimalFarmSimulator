@@ -17,5 +17,78 @@ Organism::Organism(int strength, int initiative, int x, int y, char character)
 Organism::~Organism()
 {
     // destruktor
-    delete this;
+}
+
+// Getters for organism 
+int Organism::GetStrength() const
+{
+    return strength;
+}
+
+int Organism::GetInitiative() const
+{
+    return initiative;
+}
+
+int Organism::GetAge() const
+{
+    return age;
+}
+
+int Organism::GetX() const
+{
+    return x;
+}
+
+int Organism::GetY() const
+{
+    return y;
+}
+
+char Organism::GetCharacter() const
+{
+    return character;
+}
+
+bool Organism::GetAlive() const
+{
+    return alive;
+}
+
+// Setters for organism 
+
+int Organism::SetStrength(int strength)
+{
+    this->strength = strength;
+    return this->strength;
+}
+
+int Organism::SetInitiative(int initiative)
+{
+    this->initiative = initiative;
+    return this->initiative;
+}
+
+int Organism::SetAge(int age)
+{
+    this->age = age;
+    return this->age;
+}
+
+int Organism::SetX(int x)
+{
+    this->x = x;
+    return this->x;
+}
+
+int Organism::SetY(int y)
+{
+    this->y = y;
+    return this->y;
+}
+
+int Organism::SetAlive(bool alive)
+{
+    this->alive = alive;
+    return this->alive;
 }

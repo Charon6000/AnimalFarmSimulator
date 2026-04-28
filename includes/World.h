@@ -15,4 +15,10 @@ public:
     void drawWorld();
     ~World();
     list<Organism*> organisms;
+    bool isColliding(int x, int y);
+
+private:
+    void checkCollisions();
+    void removeDeadOrganisms();
+    void performActions();
 };

@@ -25,20 +25,32 @@ void Plant::spread(World* world)
     {
         int x = (rand() % 3) - 1; // losowy ruch w osi x (-1, 0, 1)
         int y = (rand() % 3) - 1; // losowy ruch w osi y (-1, 0, 1)
+        if(!world->isColliding(this->x + x, this->y + y))
+        {
+            world->organisms.push_back(Clone());
 
-        world->organisms.push_back(Clone());
+            if(this->x + x>0 && this->x + x < world->winM->playWin->width)
+                this->x += x;
 
-        if(this->x + x>0 && this->x + x < world->winM->playWin->width)
-            this->x += x;
-
-        if(this->y + y >0 && this->y + y < world->winM->playWin->height)
-            this->y += y;
+            if(this->y + y >0 && this->y + y < world->winM->playWin->height)
+                this->y += y;
+        }
     }       
 }
 
 // Plant collision with another organism
 void Plant::collision(Organism* other)
 {
+    if(!GetAlive())
+        return;
+
+    if (!other || !other->GetAlive())
+        return;
+
+    if(other->GetStrength() >= this->GetStrength())
+        this->SetAlive(false);
+    else
+        other->SetAlive(false);
 }
 
 // Drawing the plant on the world
@@ -56,5 +68,4 @@ Organism* Plant::Clone()
 Plant::~Plant()
 {
     // destruktor
-    delete this;
 }

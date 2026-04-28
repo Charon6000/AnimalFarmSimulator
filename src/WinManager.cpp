@@ -6,10 +6,10 @@ WinManager::WinManager(int height, int width): height(height), width(width)
 {
     setMainWindow();
 
-    infoWin = new WIN(this, 0, 0 , height/2, width);
+    infoWin = new WIN(this, 0, 0 , height/8, width);
     wbkgd(infoWin->window, COLOR_PAIR(infoColor));
 
-    playWin = new WIN(this, 0, height/2 , height/2, width);
+    playWin = new WIN(this, 0, height/8 , 7*height/8, width);
     wbkgd(playWin->window, COLOR_PAIR(playColor));
 
 }

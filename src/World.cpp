@@ -1,5 +1,7 @@
 #include "World.h"
 #include "Organism.h"
+#include "WinManager.h"
+#include "WIN.h"
 
 World::World(WinManager* winM)
 {
@@ -15,16 +17,71 @@ World::World(WinManager* winM,list<Organism*> organisms)
 
 void World::nextTurn()
 {
-    // wykonuje akcje każdego organizmu z listy
+    checkCollisions();
+
+    removeDeadOrganisms();
+    
+    performActions();
+}
+
+bool World::isColliding(int x, int y)
+{
+    for (auto org : organisms)
+    {
+        if (org->GetX() == x && org->GetY() == y)
+            return true;
+    }
+    return false;
+}
+
+// check for collisions between organisms
+void World::checkCollisions()
+{
+    for (auto orgI = organisms.begin(); orgI != organisms.end(); ++orgI)
+    {
+        if (!(*orgI)->GetAlive()) continue;
+        auto orgJ = orgI;
+        orgJ++;
+        for (; orgJ != organisms.end(); ++orgJ)
+        {
+            if ((*orgI)->GetX() == (*orgJ)->GetX() && (*orgI)->GetY() == (*orgJ)->GetY())
+            {
+                (*orgI)->collision(*orgJ);
+            }
+        }
+    }
+}
+
+// delete dead organisms and remove them from the list
+void World::removeDeadOrganisms()
+{
+    for (auto org = organisms.begin(); org != organisms.end();)
+    {
+        if(!(*org)->GetAlive())
+        {
+            delete *org;
+            org = organisms.erase(org);
+        }
+        else
+        {
+            ++org;
+        }
+    }
+}
+
+// perform action of each organism
+void World::performActions()
+{
     for(auto o : organisms)
     {
-        o->action(this);
+        if(o->GetAlive())
+            o->action(this);
     }
 }
 
 void World::drawWorld()
 {
-    // rysuje każdy organizm z listy 
+    // draws each organism from list
     for(auto o : organisms)
     {
         o->draw(this);
@@ -33,5 +90,5 @@ void World::drawWorld()
 
 World::~World()
 {
-    // destruktor
+    // destructor
 }
