@@ -12,5 +12,7 @@ public:
     void draw(World* world) override;
     ~Plant() override;
 protected:
+    Organism* Clone() override;
     int spreadChance = 30; // Procent chance to spread each turn
+    void spread(World* world);
 };

@@ -7,6 +7,7 @@
 #include "World.h"
 #include "Organism.h"
 #include "Plant.h"
+#include "Grass.h"
 
 #define EXIT 'q'
 #define NEXT 'n'
@@ -15,10 +16,11 @@ using namespace std;
 
 int main()
 {
+    srand(time(NULL));
     WinManager* winM = new WinManager(40, 160);
     World* world = new World(winM);
     world->organisms.push_back((Organism*)new Plant(0, 10, 10));
-    world->organisms.push_back((Organism*)new Plant(0, 30, 10));
+    world->organisms.push_back((Organism*)new Grass(30, 10));
 
     bool isRunning = true;
     while (isRunning)

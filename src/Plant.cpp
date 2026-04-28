@@ -15,18 +15,25 @@ Plant::Plant(int strength, int x, int y, char character)
 // Plant action every turn
 void Plant::action(World* world)
 {
+    spread(world);
+}
+
+// Spreading logic for the plant
+void Plant::spread(World* world)
+{
     if(rand() % 100 < spreadChance)
     {
-        int x = rand() % 3 - 1; // losowy ruch w osi x (-1, 0, 1)
-        int y = rand() % 3 - 1; // losowy ruch w osi y (-1, 0, 1)
+        int x = (rand() % 3) - 1; // losowy ruch w osi x (-1, 0, 1)
+        int y = (rand() % 3) - 1; // losowy ruch w osi y (-1, 0, 1)
 
-        world->organisms.push_back(new Plant(this->strength, this->x, this->y));
-        if(x>0 && this->x + x < world->winM->playWin->width)
+        world->organisms.push_back(Clone());
+
+        if(this->x + x>0 && this->x + x < world->winM->playWin->width)
             this->x += x;
 
-        if(y>0 && this->y + y < world->winM->playWin->height)
+        if(this->y + y >0 && this->y + y < world->winM->playWin->height)
             this->y += y;
-    }   
+    }       
 }
 
 // Plant collision with another organism
@@ -38,6 +45,12 @@ void Plant::collision(Organism* other)
 void Plant::draw(World* world)
 {
     mvwprintw(world->winM->playWin->window, this->y, this->x, "%c", this->character);
+}
+
+// Cloning the plant for spreading
+Organism* Plant::Clone()
+{
+    return new Plant(this->strength, this->x, this->y, this->character);
 }
 
 Plant::~Plant()

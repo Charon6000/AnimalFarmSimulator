@@ -10,6 +10,7 @@ public:
     virtual void action(World* world) = 0;
     virtual void collision(Organism* other) = 0;
     virtual void draw(World* world) = 0;
+    virtual Organism* Clone() = 0;
     virtual ~Organism();
 
 protected   :
