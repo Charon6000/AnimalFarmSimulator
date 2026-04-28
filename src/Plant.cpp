@@ -4,16 +4,29 @@
 #include "WIN.h"
 #include "WinManager.h"
 #include "ncurses.h"
+#include <stdlib.h>
 
 // constructor of the Plant class
-Plant::Plant(int strength, int initiative, int x, int y, char character) 
-: Organism(strength, initiative, x, y, character)
+Plant::Plant(int strength, int x, int y, char character) 
+: Organism(strength, 0, x, y, character)
 {
 }
 
 // Plant action every turn
-void Plant::action()
+void Plant::action(World* world)
 {
+    if(rand() % 100 < spreadChance)
+    {
+        int x = rand() % 3 - 1; // losowy ruch w osi x (-1, 0, 1)
+        int y = rand() % 3 - 1; // losowy ruch w osi y (-1, 0, 1)
+
+        world->organisms.push_back(new Plant(this->strength, this->x, this->y));
+        if(x>0 && this->x + x < world->winM->playWin->width)
+            this->x += x;
+
+        if(y>0 && this->y + y < world->winM->playWin->height)
+            this->y += y;
+    }   
 }
 
 // Plant collision with another organism

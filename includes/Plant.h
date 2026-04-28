@@ -6,9 +6,11 @@ class World;
 class Plant: public Organism
 {
 public:
-    Plant(int strength, int initiative, int x, int y, char character = 'P');
-    void action() override;
+    Plant(int strength, int x, int y, char character = 'P');
+    void action(World* world) override;
     void collision(Organism* other) override;
     void draw(World* world) override;
     ~Plant() override;
+protected:
+    int spreadChance = 30; // Procent chance to spread each turn
 };

@@ -16,6 +16,10 @@ World::World(WinManager* winM,list<Organism*> organisms)
 void World::nextTurn()
 {
     // wykonuje akcje każdego organizmu z listy
+    for(auto o : organisms)
+    {
+        o->action(this);
+    }
 }
 
 void World::drawWorld()

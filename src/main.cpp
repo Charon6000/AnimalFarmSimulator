@@ -8,16 +8,20 @@
 #include "Organism.h"
 #include "Plant.h"
 
+#define EXIT 'q'
+#define NEXT 'n'
+
 using namespace std;
 
 int main()
 {
     WinManager* winM = new WinManager(40, 160);
     World* world = new World(winM);
-    world->organisms.push_back((Organism*)new Plant(0, 0, 10, 10));
-    world->organisms.push_back((Organism*)new Plant(0, 0, 30, 10));
+    world->organisms.push_back((Organism*)new Plant(0, 10, 10));
+    world->organisms.push_back((Organism*)new Plant(0, 30, 10));
 
-    while (1)
+    bool isRunning = true;
+    while (isRunning)
     {
         //Clear windows
         werase(winM->infoWin->window);
@@ -33,10 +37,15 @@ int main()
         wrefresh(winM->playWin->window);
         
         // --------Input segment--------
-        if(getch() == 'q')
+        switch(getch())
         {
-            endwin();
-            break;
+            case EXIT:
+                endwin();
+                isRunning = false;
+                break;
+            case NEXT:
+                world->nextTurn();
+                break;
         }
     }
     return 0;
