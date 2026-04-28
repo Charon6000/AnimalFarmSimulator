@@ -23,19 +23,11 @@ void Animal::move(World* world, int range)
     int x = rand() % (3*range) - (1*range); // losowy ruch w osi x
     int y = rand() % (3*range) - (1*range); // losowy ruch w osi y
 
-    // Organism* collidingOrg = world->isColliding(this->x + x, this->y + y);
-    // if(collidingOrg == nullptr)
-    // {
-        if(this->x + x>0 && this->x + x < world->winM->playWin->width)
-            this->x += x;
+    if(this->x + x>0 && this->x + x < world->winM->playWin->width)
+        this->x += x;
 
-        if(this->y + y >0 && this->y + y < world->winM->playWin->height)
-            this->y += y;
-    // }
-    // else
-    // {
-    //     collision(collidingOrg, world);
-    // }
+    if(this->y + y >0 && this->y + y < world->winM->playWin->height)
+        this->y += y;
 }
 
 void Animal::collision(Organism* other, World* world)
