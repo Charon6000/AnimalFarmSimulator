@@ -15,7 +15,7 @@ public:
     void drawWorld();
     ~World();
     list<Organism*> organisms;
-    bool isColliding(int x, int y);
+    Organism* isColliding(int x, int y);
 
 private:
     void checkCollisions();

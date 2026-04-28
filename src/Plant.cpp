@@ -25,7 +25,8 @@ void Plant::spread(World* world)
     {
         int x = (rand() % 3) - 1; // losowy ruch w osi x (-1, 0, 1)
         int y = (rand() % 3) - 1; // losowy ruch w osi y (-1, 0, 1)
-        if(!world->isColliding(this->x + x, this->y + y))
+        Organism* collidingOrg = world->isColliding(this->x + x, this->y + y);
+        if(collidingOrg == nullptr)
         {
             world->organisms.push_back(Clone());
 
@@ -39,13 +40,11 @@ void Plant::spread(World* world)
 }
 
 // Plant collision with another organism
-void Plant::collision(Organism* other)
+void Plant::collision(Organism* other, World* world)
 {
-    if(!GetAlive())
+    if(!GetAlive() || !other || !other->GetAlive())
         return;
 
-    if (!other || !other->GetAlive())
-        return;
     switch (other->GetCharacter())
     {
 

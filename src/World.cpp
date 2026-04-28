@@ -24,14 +24,15 @@ void World::nextTurn()
     removeDeadOrganisms();    
 }
 
-bool World::isColliding(int x, int y)
+// Gives a colliding Organism
+Organism* World::isColliding(int x, int y)
 {
     for (auto org : organisms)
     {
         if (org->GetX() == x && org->GetY() == y)
-            return true;
+            return org;
     }
-    return false;
+    return nullptr;
 }
 
 // check for collisions between organisms
@@ -46,7 +47,7 @@ void World::checkCollisions()
         {
             if ((*orgI)->GetX() == (*orgJ)->GetX() && (*orgI)->GetY() == (*orgJ)->GetY())
             {
-                (*orgI)->collision(*orgJ);
+                (*orgI)->collision(*orgJ, this);
             }
         }
     }

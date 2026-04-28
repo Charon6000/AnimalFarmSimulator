@@ -8,7 +8,7 @@ class Plant: public Organism
 public:
     Plant(int strength, int x, int y, char character = 'P');
     void action(World* world) override;
-    void collision(Organism* other) override;
+    void collision(Organism* other, World* world) override;
     void draw(World* world) override;
     ~Plant() override;
 protected:

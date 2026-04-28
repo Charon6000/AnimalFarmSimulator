@@ -21,10 +21,14 @@ int main()
     srand(time(NULL));
     WinManager* winM = new WinManager(40, 160);
     World* world = new World(winM);
-    world->organisms.push_back((Organism*)new Plant(0, 0, 10));
-    world->organisms.push_back((Organism*)new Grass(30, 0));
-    world->organisms.push_back((Organism*)new Milkweed(60, 10));
+    // world->organisms.push_back((Organism*)new Plant(0, 0, 10));
+    // world->organisms.push_back((Organism*)new Grass(30, 0));
+    // world->organisms.push_back((Organism*)new Milkweed(60, 10));
     world->organisms.push_back((Organism*)new Animal(60, 10, 5, 5));
+    world->organisms.push_back((Organism*)new Animal(60, 10, 6, 5));
+    world->organisms.push_back((Organism*)new Animal(60, 10, 7, 5));
+    world->organisms.push_back((Organism*)new Animal(60, 10, 5, 4));
+    world->organisms.push_back((Organism*)new Animal(60, 10, 5, 3));
 
     bool isRunning = true;
     while (isRunning)
