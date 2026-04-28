@@ -46,11 +46,21 @@ void Plant::collision(Organism* other)
 
     if (!other || !other->GetAlive())
         return;
+    switch (other->GetCharacter())
+    {
 
-    if(other->GetStrength() >= this->GetStrength())
+    case 'A': // If the other organism is an animal, the plant dies
         this->SetAlive(false);
-    else
-        other->SetAlive(false);
+        break;
+
+    default:
+        if(other->GetStrength() >= this->GetStrength())
+            this->SetAlive(false);
+        else
+            other->SetAlive(false);
+        break;
+    }
+    
 }
 
 // Drawing the plant on the world

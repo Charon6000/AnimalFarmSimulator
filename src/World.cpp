@@ -17,11 +17,11 @@ World::World(WinManager* winM,list<Organism*> organisms)
 
 void World::nextTurn()
 {
+    performActions();
+
     checkCollisions();
 
-    removeDeadOrganisms();
-    
-    performActions();
+    removeDeadOrganisms();    
 }
 
 bool World::isColliding(int x, int y)
