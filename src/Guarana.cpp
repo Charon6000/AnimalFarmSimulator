@@ -1,0 +1,35 @@
+#include "Guarana.h"
+
+Guarana::Guarana(int x, int y)
+: Plant(0, x, y, 'R')
+{
+}
+
+Organism* Guarana::Clone()
+{
+    return new Guarana(this->x, this->y);
+}
+
+void Guarana::collision(Organism* other, World* world)
+{
+    if(!GetAlive() || !other || !other->GetAlive())
+        return;
+
+    switch (other->GetCharacter())
+    {
+    case 'A': // Antelope
+    case 'F': // Fox
+    case 'T': // Turtle
+    case 'W': // Wolf
+    case 'S': // Sheep
+        other->SetStrength(other->GetStrength() + 3); // Increase strength by 3 for the animal
+        this->SetAlive(false); // Guarana dies after being eaten
+        break;
+    default:
+        if (other->GetStrength() < this->GetStrength())
+            other->SetAlive(false);
+        else
+            this->SetAlive(false);
+        break;
+    }
+}

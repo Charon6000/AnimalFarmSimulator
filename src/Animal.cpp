@@ -82,6 +82,13 @@ void Animal::collision(Organism* other, World* world)
         else
             this->SetAlive(false);
         break;   
+    case 'R': // Guarana
+        this->SetStrength(this->GetStrength() + 3); // Increase strength by 3 for Animal
+        break;
+    case 'B': // Blueberry
+        other->SetAlive(false); // Blueberry dies after being eaten
+        this->SetAlive(false); // Animal dies after eating Blueberry
+        break;
     default:
         if (other->GetStrength() < this->GetStrength())
         {

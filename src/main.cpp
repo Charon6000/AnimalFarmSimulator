@@ -15,6 +15,9 @@
 #include "Turtle.h"
 #include "Antelope.h"
 #include "Fox.h"
+#include "Guarana.h"
+#include "Blueberry.h"
+#include "Hogweed.h"
 
 #define EXIT 'q'
 #define NEXT 'n'
@@ -26,9 +29,11 @@ int main()
     srand(time(NULL));
     WinManager* winM = new WinManager(40, 160);
     World* world = new World(winM);
-    world->organisms.push_back((Organism*)new Turtle(60, 10));
+    world->organisms.push_back((Organism*)new Wolf(60, 10));
     world->organisms.push_back((Organism*)new Wolf(60, 11));
     world->organisms.push_back((Organism*)new Wolf(61, 10));
+    world->organisms.push_back((Organism*)new Blueberry(62, 10));
+    // world->organisms.push_back((Organism*)new Hogweed(63, 10));
 
     bool isRunning = true;
     while (isRunning)

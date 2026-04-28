@@ -1,0 +1,66 @@
+#include "Hogweed.h"
+#include "World.h"
+#include "Organism.h"
+#include "Plant.h"
+
+Hogweed::Hogweed(int x, int y)
+: Plant(10, x, y, 'H')
+{
+}
+
+void Hogweed::action(World* world)
+{
+    Plant::action(world);
+    const int directions[8][2] = {{0,1}, {0,-1}, {1,0}, {-1,0}, {-1,-1}, {-1,1}, {1,-1}, {1,1}};
+    for (int i = 0; i < 8; i++)
+    {
+        int x = this->x + directions[i][0];
+        int y = this->y + directions[i][1];
+        Organism* collidingOrg = world->isColliding(x, y);
+        if(collidingOrg != nullptr )
+        {
+            switch (collidingOrg->GetCharacter())
+            {
+            case 'A': // Antelope
+            case 'F': // Fox
+            case 'T': // Turtle
+            case 'W': // Wolf
+            case 'S': // Sheep
+                collidingOrg->SetAlive(false); // Hogweed kills the animal
+                break;
+
+            default:
+                break;
+            }
+        }
+    }
+}
+
+Organism* Hogweed::Clone()
+{
+    return new Hogweed(this->x, this->y);
+}
+
+void Hogweed::collision(Organism* other, World* world)
+{
+    if(!GetAlive() || !other || !other->GetAlive())
+        return;
+
+    switch (other->GetCharacter())
+    {
+    case 'A': // Antelope
+    case 'F': // Fox
+    case 'T': // Turtle
+    case 'W': // Wolf
+    case 'S': // Sheep
+        other->SetAlive(false); // Hogweed kills the animal after being eaten
+        this->SetAlive(false); // Hogweed dies after being eaten
+        break;
+    default:
+        if (other->GetStrength() < this->GetStrength())
+            other->SetAlive(false);
+        else
+            this->SetAlive(false);
+        break;
+    }
+}
