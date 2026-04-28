@@ -10,6 +10,8 @@ public:
     void collision(Organism* other, World* world) override;
     void draw(World* world) override;
     ~Animal() override;
+
+    int exX, exY; // Previous position of the animal
 protected:
     Organism* Clone() override;
     void move(World* world,int range = 1);

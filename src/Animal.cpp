@@ -5,6 +5,10 @@
 #include "WinManager.h"
 #include "ncurses.h"
 #include <stdlib.h>
+#include "Antelope.h"
+#include "Fox.h"
+#include "Turtle.h"
+
 
 Animal::Animal(int strength, int initiative, int x, int y, char character)
     : Organism(strength, initiative, x, y, character)
@@ -14,6 +18,8 @@ Animal::Animal(int strength, int initiative, int x, int y, char character)
 // Action of the animal each turn
 void Animal::action(World* world)
 {
+    exX = this->x;
+    exY = this->y;
     move(world);
 }
 
@@ -41,10 +47,50 @@ void Animal::collision(Organism* other, World* world)
         return;
     }
 
-    if(other->GetStrength() >= this->GetStrength())
-        this->SetAlive(false);
-    else
-        other->SetAlive(false);
+    switch (other->GetCharacter())
+    {
+    case 'A': // Antelope
+        if (other->GetStrength() < this->GetStrength())
+        {
+            ((Antelope*)other)->dodgeAttack(world);
+            if (!other->GetAlive())
+                other->SetAlive(false);
+        }
+        else
+            this->SetAlive(false);
+        break;
+    case 'T': // Turtle
+        if (other->GetStrength() < this->GetStrength())
+        {
+            if (!((Turtle*)other)->dodgedAttack(this))
+                other->SetAlive(false);
+            else
+            {
+                this->SetX(this->exX); // Move back to previous position
+                this->SetY(this->exY);
+            }
+
+        }
+        else
+            this->SetAlive(false);
+        break;
+    case 'F': // Fox
+        if (other->GetStrength() < this->GetStrength())
+        {
+            other->SetAlive(false);
+        }
+        else
+            this->SetAlive(false);
+        break;   
+    default:
+        if (other->GetStrength() < this->GetStrength())
+        {
+            other->SetAlive(false);
+        }
+        else
+            this->SetAlive(false);
+        break;
+    }
 }
 
 void Animal::draw(World* world)

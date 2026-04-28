@@ -14,7 +14,7 @@ void Antelope::action(World* world)
     move(world, 2);
 }
 
-void Antelope::dodgeAttack(Organism* attacker, World* world)
+void Antelope::dodgeAttack(World* world)
 {
     if(rand() % 2 == 0) // 50% chance to dodge
     {
