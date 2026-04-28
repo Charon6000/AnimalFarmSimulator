@@ -8,6 +8,7 @@
 #include "Organism.h"
 #include "Plant.h"
 #include "Grass.h"
+#include "Milkweed.h"
 
 #define EXIT 'q'
 #define NEXT 'n'
@@ -21,6 +22,7 @@ int main()
     World* world = new World(winM);
     world->organisms.push_back((Organism*)new Plant(0, 0, 10));
     world->organisms.push_back((Organism*)new Grass(30, 0));
+    world->organisms.push_back((Organism*)new Milkweed(60, 10));
 
     bool isRunning = true;
     while (isRunning)
