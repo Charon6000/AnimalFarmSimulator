@@ -10,6 +10,7 @@
 #include "Grass.h"
 #include "Milkweed.h"
 #include "Animal.h"
+#include "Wolf.h"
 
 #define EXIT 'q'
 #define NEXT 'n'
@@ -24,11 +25,7 @@ int main()
     // world->organisms.push_back((Organism*)new Plant(0, 0, 10));
     // world->organisms.push_back((Organism*)new Grass(30, 0));
     // world->organisms.push_back((Organism*)new Milkweed(60, 10));
-    world->organisms.push_back((Organism*)new Animal(60, 10, 5, 5));
-    world->organisms.push_back((Organism*)new Animal(60, 10, 6, 5));
-    world->organisms.push_back((Organism*)new Animal(60, 10, 7, 5));
-    world->organisms.push_back((Organism*)new Animal(60, 10, 5, 4));
-    world->organisms.push_back((Organism*)new Animal(60, 10, 5, 3));
+    world->organisms.push_back((Organism*)new Wolf(60, 10));
 
     bool isRunning = true;
     while (isRunning)
