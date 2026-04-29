@@ -30,6 +30,9 @@ void WinManager::setMainWindow()
     init_pair(this->mainColor, COLOR_WHITE, COLOR_BLACK);
     init_pair(this->infoColor, COLOR_BLUE, COLOR_WHITE);
     init_pair(this->playColor, COLOR_GREEN, COLOR_WHITE);
+    init_pair(this->animalColor, COLOR_GREEN, COLOR_WHITE);
+    init_pair(this->plantColor, COLOR_RED, COLOR_WHITE);
+    init_pair(this->humanColor, COLOR_YELLOW, COLOR_WHITE);
 
     //makes input invisible
     noecho();

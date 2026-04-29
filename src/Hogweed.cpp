@@ -2,6 +2,7 @@
 #include "World.h"
 #include "Organism.h"
 #include "Plant.h"
+#include "Human.h"
 
 Hogweed::Hogweed(int x, int y)
 : Plant(10, x, y, 'H')
@@ -28,7 +29,15 @@ void Hogweed::action(World* world)
             case 'S': // Sheep
                 collidingOrg->SetAlive(false); // Hogweed kills the animal
                 break;
-
+            case 'C': // Human
+                if(((Human*)collidingOrg)->isSpecialActive())
+                    break;
+                else
+                {
+                    collidingOrg->SetAlive(false); // Guarana kills the human after being eaten
+                    this->SetAlive(false); // Guarana dies after being eaten
+                }
+                break;
             default:
                 break;
             }

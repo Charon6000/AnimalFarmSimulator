@@ -7,8 +7,8 @@
 #include <stdlib.h>
 
 
-Human::Human(int strength, int initiative, int x, int y)
-    : Animal(strength, initiative, x, y, 'C')
+Human::Human(int x, int y)
+    : Animal(5, 4, x, y, 'C')
 {
     this->moveDirection = NONE;
 }
@@ -70,12 +70,19 @@ void Human::collision(Organism* other, World* world)
 
 Organism* Human::Clone()
 {
-    return new Human(this->strength, this->initiative, this->x, this->y);
+    return new Human(this->x, this->y);
 }
 
 int Human::getSpecial()
 {
     return specialTurns;
+}
+
+// Drawing the plant on the world
+void Human::draw(World* world)
+{
+    wattron(world->winM->playWin->window, COLOR_PAIR(world->winM->humanColor));
+    mvwprintw(world->winM->playWin->window, this->y, this->x, "%c", this->character);
 }
 
 void Human::setSpecial()

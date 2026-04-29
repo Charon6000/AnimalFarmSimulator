@@ -23,6 +23,7 @@ void Animal::action(World* world)
 {
     exX = this->x;
     exY = this->y;
+    this->age++;
     move(world);
 }
 
@@ -114,8 +115,9 @@ void Animal::collision(Organism* other, World* world)
     }
 }
 
-void Animal::draw(World* world)
+void Animal::draw(World* world) 
 {
+    wattron(world->winM->playWin->window, COLOR_PAIR(world->winM->animalColor));
     mvwprintw(world->winM->playWin->window, this->y, this->x, "%c", this->character);
 }
 

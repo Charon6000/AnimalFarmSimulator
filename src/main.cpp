@@ -35,7 +35,8 @@ int main()
     world->organisms.push_back((Organism*)new Wolf(60, 11));
     world->organisms.push_back((Organism*)new Wolf(61, 10));
     world->organisms.push_back((Organism*)new Blueberry(62, 10));
-    world->organisms.push_back((Organism*)new Human(10, 10, 63, 10));
+    world->organisms.push_back((Organism*)new Milkweed(62, 12));
+    world->organisms.push_back((Organism*)new Human(63, 10));
 
     bool isRunning = true;
     while (isRunning)
@@ -45,7 +46,7 @@ int main()
         werase(winM->playWin->window);
 
         //--------Draw segment--------
-        mvwprintw(winM->infoWin->window, 1, 1, "Hubert Witkowski!");
+        mvwprintw(winM->infoWin->window, 1, 1, "Hubert Witkowski 207985");
 
         world->drawWorld();
 

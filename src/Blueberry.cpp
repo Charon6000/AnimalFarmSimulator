@@ -3,6 +3,7 @@
 #include "World.h"
 #include "Animal.h"
 #include "Organism.h"
+#include "Human.h"
 
 Blueberry::Blueberry(int x, int y)
 : Plant(99, x, y, 'B')
@@ -30,6 +31,13 @@ void Blueberry::collision(Organism* other, World* world)
         this->SetAlive(false); // Blueberry dies after being eaten
         break;
     case 'C': // Human
+        if(((Human*)other)->isSpecialActive())
+            break;
+        else
+        {
+            other->SetAlive(false); // Blueberry kills the human after being eaten
+            this->SetAlive(false); // Blueberry dies after being eaten
+        }
         break;
     default:
         if (other->GetStrength() < this->GetStrength())

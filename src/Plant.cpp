@@ -15,6 +15,7 @@ Plant::Plant(int strength, int x, int y, char character)
 // Plant action every turn
 void Plant::action(World* world)
 {
+    this->age++;
     spread(world);
 }
 
@@ -55,6 +56,7 @@ void Plant::collision(Organism* other, World* world)
 // Drawing the plant on the world
 void Plant::draw(World* world)
 {
+    wattron(world->winM->playWin->window, COLOR_PAIR(world->winM->plantColor));
     mvwprintw(world->winM->playWin->window, this->y, this->x, "%c", this->character);
 }
 
