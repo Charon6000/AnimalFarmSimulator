@@ -1,26 +1,22 @@
 #include "Animal.h"
-#include "Organism.h"
 #include "World.h"
-#include "WIN.h"
-#include "WinManager.h"
+
 #include "ncurses.h"
 #include <stdlib.h>
+
+#include "Organism.h"
+#include "WinManager.h"
+#include "WIN.h"
 #include "Antelope.h"
-#include "Fox.h"
 #include "Turtle.h"
-#include "Guarana.h"
-#include "Blueberry.h"
 #include "Human.h"
 
-
+// Zwykły konstrultor Zwierzecia
 Animal::Animal(int strength, int initiative, int x, int y, char character)
-    : Organism(strength, initiative, x, y, character)
-{
-}
+    : Organism(strength, initiative, x, y, character) {}
 
-Animal::Animal(const json& j) : Organism(j)
-{
-}
+// Konstruktor zwierzecie z jsona
+Animal::Animal(const json& j) : Organism(j) {}
 
 // Action of the animal each turn
 void Animal::action(World* world)
@@ -31,19 +27,7 @@ void Animal::action(World* world)
     move(world);
 }
 
-// Movement logic of animal
-void Animal::move(World* world, int range)
-{
-    int x = rand() % (3*range) - (1*range); // losowy ruch w osi x
-    int y = rand() % (3*range) - (1*range); // losowy ruch w osi y
-
-    if(this->x + x>0 && this->x + x < world->winM->playWin->width)
-        this->x += x;
-
-    if(this->y + y >0 && this->y + y < world->winM->playWin->height)
-        this->y += y;
-}
-
+//odpowiedz na kolizje zwierzecia
 void Animal::collision(Organism* other, World* world)
 {
     if(!GetAlive() || !other || !other->GetAlive())
@@ -119,15 +103,35 @@ void Animal::collision(Organism* other, World* world)
     }
 }
 
+// Rysowanie zwierzecia
 void Animal::draw(World* world) 
 {
     wattron(world->winM->playWin->window, COLOR_PAIR(world->winM->animalColor));
     mvwprintw(world->winM->playWin->window, this->y, this->x, "%c", this->character);
 }
 
+Animal::~Animal()
+{
+    // destruktor
+}
+
+//Klonowanie zwierzecia
 Organism* Animal::Clone()
 {
     return new Animal(this->strength, this->initiative, this->x, this->y, this->character);
+}
+
+// Movement logic of animal
+void Animal::move(World* world, int range)
+{
+    int x = rand() % (3*range) - (1*range); // losowy ruch w osi x
+    int y = rand() % (3*range) - (1*range); // losowy ruch w osi y
+
+    if(this->x + x>0 && this->x + x < world->winM->playWin->width)
+        this->x += x;
+
+    if(this->y + y >0 && this->y + y < world->winM->playWin->height)
+        this->y += y;
 }
 
 // Reproduce of the animal
@@ -148,9 +152,4 @@ void Animal::reproduce(World* world, Organism* other)
         }
     }
     
-}
-
-Animal::~Animal()
-{
-    // destruktor
 }

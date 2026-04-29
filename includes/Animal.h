@@ -12,7 +12,7 @@ public:
     void draw(World* world) override;
     ~Animal() override;
 
-    int exX, exY; // Previous position of the animal
+    int exX, exY; // Poprzednie pozycje zwierzecia
 protected:
     Organism* Clone() override;
     void move(World* world,int range = 1);
