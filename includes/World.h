@@ -25,6 +25,7 @@ public:
     void saveToFile(string filename);
     void InputManagement(char input, bool& isRunning);
 private:
+    list<Organism*> sortByInitiative();
     void randomlyAddOrganism(int count);
     void checkCollisions();
     void removeDeadOrganisms();

@@ -1,11 +1,9 @@
 #include "Organism.h"
-#include "WinManager.h"
-#include "World.h"
-#include "WIN.h"
 #include "ncurses.h"
 #include "nlohmann/json.hpp"
 using json = nlohmann::json;
 
+// Zwykły konstrutor organizmu
 Organism::Organism(int strength, int initiative, int x, int y, char character)
 {
     this->strength = strength;
@@ -16,6 +14,7 @@ Organism::Organism(int strength, int initiative, int x, int y, char character)
     this->character = character;
 }
 
+// Konstruktor Organizmu z jsona
 Organism::Organism(const json& j)
 {
     this->strength = j.at("strength").get<int>();
@@ -29,10 +28,10 @@ Organism::Organism(const json& j)
 
 Organism::~Organism()
 {
-    // destruktor
+    //destruktor
 }
 
-// Getters for organism 
+// Gettery dla organizmu
 int Organism::GetStrength() const
 {
     return strength;
@@ -68,7 +67,7 @@ bool Organism::GetAlive() const
     return alive;
 }
 
-// Setters for organism 
+// Settery dla organizmu
 
 int Organism::SetStrength(int strength)
 {

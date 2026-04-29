@@ -158,11 +158,25 @@ void World::removeDeadOrganisms()
 // perform action of each organism
 void World::performActions()
 {
-    for(auto o : organisms)
+    for(auto o : sortByInitiative())
     {
         if(o->GetAlive())
             o->action(this);
     }
+}
+
+list<Organism*> World::sortByInitiative()
+{
+    list<Organism*> sortedList = organisms;
+    sortedList.sort([](Organism* a, Organism* b) {
+        if(a->GetInitiative() > b->GetInitiative()) 
+            return true;
+        else if (a->GetAge() > b->GetAge())
+            return true;
+        else
+            return false;
+    });
+    return sortedList;
 }
 
 void World::drawWorld()
