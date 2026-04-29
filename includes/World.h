@@ -23,7 +23,9 @@ public:
     Organism* isColliding(int x, int y);
     void setHumanMoveDirection(MoveDirectionEnum direction);
     void saveToFile(string filename);
+    void InputManagement(char input, bool& isRunning);
 private:
+    void randomlyAddOrganism(int count);
     void checkCollisions();
     void removeDeadOrganisms();
     void performActions();

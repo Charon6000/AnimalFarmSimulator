@@ -20,12 +20,14 @@ World::World(WinManager* winM)
 {
     this->winM = winM;
     this->organisms = list<Organism*>();
+    randomlyAddOrganism(10);
 }
 
 World::World(WinManager* winM,list<Organism*> organisms)
 {
     this->winM = winM;
     this->organisms = organisms;
+    randomlyAddOrganism(10);
 }
 
 World::World(string filename)
@@ -165,7 +167,10 @@ void World::performActions()
 
 void World::drawWorld()
 {
-    // draws each organism from list
+    // draws info
+    mvwprintw(winM->infoWin->window, 1, 1, "Hubert Witkowski 207985");
+
+    // draws each organisms from list
     for(auto o : organisms)
     {
         o->draw(this);
@@ -193,4 +198,80 @@ World::~World()
     }
 
     delete winM;
+}
+
+void World::InputManagement(char input, bool& isRunning)
+{
+    switch(input)
+    {
+        case MoveDirectionEnum::UP:
+            setHumanMoveDirection(MoveDirectionEnum::UP);
+            break;
+        case MoveDirectionEnum::DOWN:
+            setHumanMoveDirection(MoveDirectionEnum::DOWN);
+            break;
+        case MoveDirectionEnum::LEFT:
+            setHumanMoveDirection(MoveDirectionEnum::LEFT);
+            break;
+        case MoveDirectionEnum::RIGHT:
+            setHumanMoveDirection(MoveDirectionEnum::RIGHT);
+            break;
+        case MoveDirectionEnum::SPECIAL:
+            setHumanMoveDirection(MoveDirectionEnum::SPECIAL);
+            break;
+        case MoveDirectionEnum::EXIT:
+            endwin();
+            isRunning = false;
+            break;
+        case MoveDirectionEnum::NEXT:
+            nextTurn();
+            break;
+        case MoveDirectionEnum::SAVE:
+            saveToFile("config.json");
+            break;
+    }
+}
+
+void World::randomlyAddOrganism(int count)
+{
+    for (size_t i = 0; i < count; i++)
+    {
+        int x = rand() % winM->playWin->width;
+        int y = rand() % winM->playWin->height;
+
+        if (isColliding(x, y) == nullptr)
+        {
+            int orgType = rand() % 9;
+            switch (orgType)
+            {
+                case 0:
+                    organisms.push_back((Organism*)new Wolf(x, y));
+                    break;
+                case 1:
+                    organisms.push_back((Organism*)new Sheep(x, y));
+                    break;
+                case 2:
+                    organisms.push_back((Organism*)new Turtle(x, y));
+                    break;
+                case 3:
+                    organisms.push_back((Organism*)new Antelope(x, y));
+                    break;
+                case 4:
+                    organisms.push_back((Organism*)new Fox(x, y));
+                    break;
+                case 5:
+                    organisms.push_back((Organism*)new Guarana(x, y));
+                    break;
+                case 6:
+                    organisms.push_back((Organism*)new Grass(x, y));
+                    break;
+                case 7:
+                    organisms.push_back((Organism*)new Blueberry(x, y));
+                    break;
+                case 8:
+                    organisms.push_back((Organism*)new Hogweed(x, y));
+                    break;
+            }
+        }
+    }
 }

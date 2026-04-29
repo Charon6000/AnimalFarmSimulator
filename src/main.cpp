@@ -23,18 +23,21 @@
 
 using namespace std;
 
-int main()
+int main(int argc, char* argv[])
 {
     srand(time(NULL));
-    // WinManager* winM = new WinManager(40, 160);
-    World* world = new World("config.json");
-    WinManager* winM = world->winM;
-    // world->organisms.push_back((Organism*)new Wolf(60, 10));
-    // world->organisms.push_back((Organism*)new Wolf(60, 11));
-    // world->organisms.push_back((Organism*)new Wolf(61, 10));
-    // world->organisms.push_back((Organism*)new Blueberry(62, 10));
-    // world->organisms.push_back((Organism*)new Milkweed(62, 12));
-    // world->organisms.push_back((Organism*)new Human(63, 10));
+    World* world;
+    WinManager* winM;
+    if(argc > 1)
+    {
+        world = new World(argv[1]);
+        winM = world->winM;
+    }
+    else
+    {
+        winM = new WinManager(40, 160);
+        world = new World(winM);
+    }
 
     bool isRunning = true;
     while (isRunning)
@@ -44,8 +47,6 @@ int main()
         werase(winM->playWin->window);
 
         //--------Draw segment--------
-        mvwprintw(winM->infoWin->window, 1, 1, "Hubert Witkowski 207985");
-
         world->drawWorld();
 
         //Refresh windows
@@ -53,34 +54,7 @@ int main()
         wrefresh(winM->playWin->window);
         
         // --------Input segment--------
-        switch(getch())
-        {
-            case MoveDirectionEnum::UP:
-                world->setHumanMoveDirection(MoveDirectionEnum::UP);
-                break;
-            case MoveDirectionEnum::DOWN:
-                world->setHumanMoveDirection(MoveDirectionEnum::DOWN);
-                break;
-            case MoveDirectionEnum::LEFT:
-                world->setHumanMoveDirection(MoveDirectionEnum::LEFT);
-                break;
-            case MoveDirectionEnum::RIGHT:
-                world->setHumanMoveDirection(MoveDirectionEnum::RIGHT);
-                break;
-            case MoveDirectionEnum::SPECIAL:
-                world->setHumanMoveDirection(MoveDirectionEnum::SPECIAL);
-                break;
-            case MoveDirectionEnum::EXIT:
-                endwin();
-                isRunning = false;
-                break;
-            case MoveDirectionEnum::NEXT:
-                world->nextTurn();
-                break;
-            case MoveDirectionEnum::SAVE:
-                world->saveToFile("config.json");
-                break;
-        }
+        world->InputManagement(getch(), isRunning);
     }
     delete world;
     return 0;
