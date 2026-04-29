@@ -39,6 +39,8 @@ void Human::action(World* world)
     default:
         break;
     }
+
+    specialTurns--;
 }
 
 void Human::collision(Organism* other, World* world)
@@ -50,9 +52,8 @@ void Human::collision(Organism* other, World* world)
     {
         other->SetAlive(false);
     }
-    else
+    else if (isSpecialActive())
     {
-
         int x = (rand() % 3) - 1; // losowy ruch w osi x (-1, 0, 1)
         int y = (rand() % 3) - 1; // losowy ruch w osi y (-1, 0, 1)
         if(this->x + x>0 && this->x + x < world->winM->playWin->width)
@@ -61,11 +62,31 @@ void Human::collision(Organism* other, World* world)
         if(this->y + y >0 && this->y + y < world->winM->playWin->height)
             this->y += y;
     }
+    else
+    {
+        Animal::collision(other, world);
+    }
 }
 
 Organism* Human::Clone()
 {
     return new Human(this->strength, this->initiative, this->x, this->y);
+}
+
+int Human::getSpecial()
+{
+    return specialTurns;
+}
+
+void Human::setSpecial()
+{
+    if(specialTurns <= -5)
+        specialTurns = 5;
+}
+
+bool Human::isSpecialActive()
+{
+    return specialTurns > 0;
 }
 
 Human::~Human()

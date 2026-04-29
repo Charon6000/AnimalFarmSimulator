@@ -106,4 +106,10 @@ void World::setHumanMoveDirection(MoveDirectionEnum direction)
 World::~World()
 {
     // destructor
+    for (auto o : organisms)
+    {
+        delete o;
+    }
+
+    delete winM;
 }

@@ -11,6 +11,11 @@ public:
     void action(World* world) override;
     void collision(Organism* other, World* world) override;
     ~Human() override;
+    
+    bool isSpecialActive();
+    void setSpecial();
+    int getSpecial();
 protected:
+    int specialTurns = 0;
     Organism* Clone() override;
 };

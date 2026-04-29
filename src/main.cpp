@@ -68,6 +68,9 @@ int main()
             case MoveDirectionEnum::RIGHT:
                 world->setHumanMoveDirection(MoveDirectionEnum::RIGHT);
                 break;
+            case MoveDirectionEnum::SPECIAL:
+                world->setHumanMoveDirection(MoveDirectionEnum::SPECIAL);
+                break;
             case EXIT:
                 endwin();
                 isRunning = false;
@@ -77,5 +80,6 @@ int main()
                 break;
         }
     }
+    delete world;
     return 0;
 }

@@ -8,6 +8,9 @@
 #include "Antelope.h"
 #include "Fox.h"
 #include "Turtle.h"
+#include "Guarana.h"
+#include "Blueberry.h"
+#include "Human.h"
 
 
 Animal::Animal(int strength, int initiative, int x, int y, char character)
@@ -90,6 +93,15 @@ void Animal::collision(Organism* other, World* world)
         this->SetAlive(false); // Animal dies after eating Blueberry
         break;
     case 'C': // Human
+            if(((Human*)other)->isSpecialActive())
+                break;
+
+            if (other->GetStrength() < this->GetStrength())
+            {
+                other->SetAlive(false);
+            }
+            else 
+                this->SetAlive(false);
         break;
     default:
         if (other->GetStrength() < this->GetStrength())
