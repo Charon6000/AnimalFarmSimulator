@@ -51,6 +51,7 @@ void Animal::collision(Organism* other, World* world)
         else
             this->SetAlive(false);
         break;
+
     case 'T': // Turtle
         if (other->GetStrength() < this->GetStrength())
         {
@@ -58,14 +59,14 @@ void Animal::collision(Organism* other, World* world)
                 other->SetAlive(false);
             else
             {
-                this->SetX(this->exX); // Move back to previous position
+                this->SetX(this->exX);
                 this->SetY(this->exY);
             }
-
         }
         else
             this->SetAlive(false);
         break;
+
     case 'F': // Fox
         if (other->GetStrength() < this->GetStrength())
         {
@@ -74,24 +75,28 @@ void Animal::collision(Organism* other, World* world)
         else
             this->SetAlive(false);
         break;   
-    case 'R': // Guarana
-        this->SetStrength(this->GetStrength() + 3); // Increase strength by 3 for Animal
-        break;
-    case 'B': // Blueberry
-        other->SetAlive(false); // Blueberry dies after being eaten
-        this->SetAlive(false); // Animal dies after eating Blueberry
-        break;
-    case 'C': // Human
-            if(((Human*)other)->isSpecialActive())
-                break;
 
-            if (other->GetStrength() < this->GetStrength())
-            {
-                other->SetAlive(false);
-            }
-            else 
-                this->SetAlive(false);
+    case 'R': // Guarana
+        this->SetStrength(this->GetStrength() + 3);
         break;
+
+    case 'B': // Blueberry
+        other->SetAlive(false);
+        this->SetAlive(false);
+        break;
+
+    case 'C': // Human
+        if(((Human*)other)->isSpecialActive())
+            break;
+
+        if (other->GetStrength() < this->GetStrength())
+        {
+            other->SetAlive(false);
+        }
+        else 
+            this->SetAlive(false);
+        break;
+
     default:
         if (other->GetStrength() < this->GetStrength())
         {

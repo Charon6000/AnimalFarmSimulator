@@ -3,24 +3,52 @@
 #include "Organism.h"
 #include "WIN.h"
 #include "WinManager.h"
+
 #include "ncurses.h"
 #include <stdlib.h>
 
-// constructor of the Plant class
+// Zwykly konstruktor Roslin
 Plant::Plant(int strength, int x, int y, char character) 
-: Organism(strength, 0, x, y, character)
-{
-}
+: Organism(strength, 0, x, y, character)    {}
 
-Plant::Plant(const json& j) : Organism(j)
-{
-}
+// Konstruktor rosliny z jsona
+Plant::Plant(const json& j) : Organism(j)   {}
 
-// Plant action every turn
+// Akcja rosliny co ture
 void Plant::action(World* world)
 {
     this->age++;
     spread(world);
+}
+
+// Kolizja rosliny z innym organizmem
+void Plant::collision(Organism* other, World* world)
+{
+    if(!GetAlive() || !other || !other->GetAlive())
+        return;
+
+    if(other->GetStrength() >= this->GetStrength())
+        this->SetAlive(false);
+    else if(other->GetCharacter() != 'C') // Human can eat the plant without dying
+        other->SetAlive(false);
+}
+
+// Drawing the plant on the world
+void Plant::draw(World* world)
+{
+    wattron(world->winM->playWin->window, COLOR_PAIR(world->winM->plantColor));
+    mvwprintw(world->winM->playWin->window, this->y, this->x, "%c", this->character);
+}
+
+Plant::~Plant()
+{
+    // destruktor
+}
+
+// Cloning the plant for spreading
+Organism* Plant::Clone()
+{
+    return new Plant(this->strength, this->x, this->y, this->character);
 }
 
 // Spreading logic for the plant
@@ -42,35 +70,4 @@ void Plant::spread(World* world)
                 this->y += y;
         }
     }       
-}
-
-// Plant collision with another organism
-void Plant::collision(Organism* other, World* world)
-{
-    if(!GetAlive() || !other || !other->GetAlive())
-        return;
-
-    if(other->GetStrength() >= this->GetStrength())
-        this->SetAlive(false);
-    else if(other->GetCharacter() != 'C') // Human can eat the plant without dying
-        other->SetAlive(false);
-    
-}
-
-// Drawing the plant on the world
-void Plant::draw(World* world)
-{
-    wattron(world->winM->playWin->window, COLOR_PAIR(world->winM->plantColor));
-    mvwprintw(world->winM->playWin->window, this->y, this->x, "%c", this->character);
-}
-
-// Cloning the plant for spreading
-Organism* Plant::Clone()
-{
-    return new Plant(this->strength, this->x, this->y, this->character);
-}
-
-Plant::~Plant()
-{
-    // destruktor
 }
