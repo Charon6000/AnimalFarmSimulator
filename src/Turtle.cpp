@@ -7,6 +7,10 @@ Turtle::Turtle(int x, int y) : Animal(2, 1, x, y, 'T')
 {
 }
 
+Turtle::Turtle(const json& j) : Animal(j)
+{
+}
+
 void Turtle::action(World* world)
 {
     if (rand() % 4 == 0) // 25% move chance

@@ -18,6 +18,10 @@ Animal::Animal(int strength, int initiative, int x, int y, char character)
 {
 }
 
+Animal::Animal(const json& j) : Organism(j)
+{
+}
+
 // Action of the animal each turn
 void Animal::action(World* world)
 {

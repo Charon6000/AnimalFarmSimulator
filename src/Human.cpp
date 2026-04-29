@@ -13,6 +13,11 @@ Human::Human(int x, int y)
     this->moveDirection = NONE;
 }
 
+Human::Human(const json& j) : Animal(j)
+{
+    this->moveDirection = NONE;
+}
+
 void Human::action(World* world)
 {
     exX = this->x;

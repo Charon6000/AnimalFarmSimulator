@@ -3,6 +3,8 @@
 #include "World.h"
 #include "WIN.h"
 #include "ncurses.h"
+#include "nlohmann/json.hpp"
+using json = nlohmann::json;
 
 Organism::Organism(int strength, int initiative, int x, int y, char character)
 {
@@ -12,6 +14,17 @@ Organism::Organism(int strength, int initiative, int x, int y, char character)
     this->x = x;
     this->y = y;
     this->character = character;
+}
+
+Organism::Organism(const json& j)
+{
+    this->strength = j.at("strength").get<int>();
+    this->initiative = j.at("initiative").get<int>();
+    this->age = j.at("age").get<int>();
+    this->x = j.at("x").get<int>();
+    this->y = j.at("y").get<int>();
+    this->character = j.at("character").get<char>();
+    this->alive = j.at("alive").get<bool>();
 }
 
 Organism::~Organism()
@@ -91,4 +104,17 @@ int Organism::SetAlive(bool alive)
 {
     this->alive = alive;
     return this->alive;
+}
+
+json Organism::toJson() const
+{
+    return {
+        {"strength", strength},
+        {"initiative", initiative},
+        {"age", age},
+        {"x", x},
+        {"y", y},
+        {"character", character},
+        {"alive", alive}
+    };
 }

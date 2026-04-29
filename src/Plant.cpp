@@ -12,6 +12,10 @@ Plant::Plant(int strength, int x, int y, char character)
 {
 }
 
+Plant::Plant(const json& j) : Organism(j)
+{
+}
+
 // Plant action every turn
 void Plant::action(World* world)
 {

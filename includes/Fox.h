@@ -8,6 +8,7 @@ class Fox : public Animal
 {
 public:
     Fox(int x, int y);
+    Fox(const json& j);
     void action(World* world) override;
     
 protected:

@@ -1,5 +1,8 @@
 #pragma once
 
+#include "nlohmann/json.hpp"
+using json = nlohmann::json;
+
 class World;
 class WinManager;
 
@@ -7,6 +10,7 @@ class Organism
 {
 public:
     Organism(int strength, int initiative, int x, int y, char character  = '?');
+    Organism(const json& j);
     virtual void action(World* world) = 0;
     virtual void collision(Organism* other, World* world) = 0;
     virtual void draw(World* world) = 0;
@@ -29,6 +33,8 @@ public:
     int SetX(int x);
     int SetY(int y);
     int SetAlive(bool alive);
+
+    json toJson() const;
 
 protected:
     int strength;

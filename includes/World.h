@@ -1,6 +1,9 @@
 #pragma once
 #include <list>
 #include "MoveDirectionEnum.h"
+#include <string>
+#include <nlohmann/json.hpp>
+using json = nlohmann::json;
 using namespace std;
 
 class Organism;
@@ -12,14 +15,17 @@ public:
 
     World(WinManager* winM);
     World(WinManager* winM,list<Organism*> organisms);
+    World(string filename);
     void nextTurn();
     void drawWorld();
     ~World();
     list<Organism*> organisms;
     Organism* isColliding(int x, int y);
     void setHumanMoveDirection(MoveDirectionEnum direction);
+    void saveToFile(string filename);
 private:
     void checkCollisions();
     void removeDeadOrganisms();
     void performActions();
+    json toJson() const;
 };

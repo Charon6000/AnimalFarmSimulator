@@ -7,6 +7,7 @@ class Grass : public Plant
 {
 public:
     Grass(int x, int y, char character = 'G');
+    Grass(const json& j);
 protected:
     Organism* Clone() override;
 };

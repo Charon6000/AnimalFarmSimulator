@@ -4,6 +4,17 @@
 #include "WIN.h"
 #include "MoveDirectionEnum.h"
 #include "Human.h"
+#include <fstream> 
+#include "Wolf.h"
+#include "Sheep.h"
+#include "Turtle.h"
+#include "Antelope.h"
+#include "Fox.h"
+#include "Guarana.h"
+#include "Blueberry.h"
+#include "Hogweed.h"
+#include "Grass.h"
+
 
 World::World(WinManager* winM)
 {
@@ -15,6 +26,76 @@ World::World(WinManager* winM,list<Organism*> organisms)
 {
     this->winM = winM;
     this->organisms = organisms;
+}
+
+World::World(string filename)
+{
+    std::ifstream file(filename);
+    json j;
+    file >> j;
+    file.close();
+
+    this->winM = new WinManager(j["winM"]);
+
+    for (const auto& orgJson : j["organisms"])
+    {
+        // Create organisms based on JSON data
+        switch (orgJson["character"].get<char>())
+        {
+            case 'W':
+                organisms.push_back((Organism*)new Wolf(orgJson));
+                break;
+            case 'S':
+                organisms.push_back((Organism*)new Sheep(orgJson));
+                break;
+            case 'T':
+                organisms.push_back((Organism*)new Turtle(orgJson));
+                break;
+            case 'A':
+                organisms.push_back((Organism*)new Antelope(orgJson));
+                break;
+            case 'F':
+                organisms.push_back((Organism*)new Fox(orgJson));
+                break;
+            case 'R':
+                organisms.push_back((Organism*)new Guarana(orgJson));
+                break;
+            case 'G':
+                organisms.push_back((Organism*)new Grass(orgJson));
+                break;
+            case 'B':
+                organisms.push_back((Organism*)new Blueberry(orgJson));
+                break;
+            case 'H':
+                organisms.push_back((Organism*)new Hogweed(orgJson));
+                break;
+            case 'C':
+                organisms.push_back((Organism*)new Human(orgJson));
+                break;
+        default:
+            break;
+        }
+    }
+}
+
+void World::saveToFile(string filename)
+{
+    ofstream file(filename);
+    file << this->toJson();
+    file.close();
+}
+
+json World::toJson() const
+{
+    json organismsJson = json::array();
+    for (auto org : organisms)    {
+        organismsJson.push_back(org->toJson());
+    }
+    
+    return {
+        {"winM", winM->toJson()},
+        {"organisms", organismsJson}
+    };
 }
 
 void World::nextTurn()

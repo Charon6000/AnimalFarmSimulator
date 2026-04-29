@@ -7,6 +7,7 @@ class Plant: public Organism
 {
 public:
     Plant(int strength, int x, int y, char character = 'P');
+    Plant(const json& j);
     void action(World* world) override;
     void collision(Organism* other, World* world) override;
     void draw(World* world) override;

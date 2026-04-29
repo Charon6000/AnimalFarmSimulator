@@ -9,6 +9,10 @@ Hogweed::Hogweed(int x, int y)
 {
 }
 
+Hogweed::Hogweed(const json& j) : Plant(j)
+{
+}
+
 void Hogweed::action(World* world)
 {
     Plant::action(world);

@@ -6,5 +6,8 @@ enum MoveDirectionEnum
     LEFT='a',
     RIGHT='d',
     NONE='n',
-    SPECIAL='e'
+    SPECIAL='e',
+    SAVE='p',
+    EXIT='q',
+    NEXT='n'
 };

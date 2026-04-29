@@ -6,6 +6,10 @@ Grass::Grass(int x, int y, char character)
 {
 }
 
+Grass::Grass(const json& j) : Plant(j)
+{
+}
+
 Organism* Grass::Clone()
 {
     return new Grass(this->x, this->y, this->character);

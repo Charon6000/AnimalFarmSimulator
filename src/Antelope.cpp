@@ -8,6 +8,9 @@
 Antelope::Antelope(int x, int y) : Animal(4, 4, x, y, 'A')
 {
 }
+Antelope::Antelope(const json& j) : Animal(j)
+{
+}
 
 void Antelope::action(World* world)
 {

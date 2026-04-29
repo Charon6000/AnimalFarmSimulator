@@ -8,6 +8,7 @@ class Human : public Animal
 public:
     MoveDirectionEnum moveDirection;
     Human(int x, int y);
+    Human(const json& j);
     void action(World* world) override;
     void collision(Organism* other, World* world) override;
     void draw(World* world) override;

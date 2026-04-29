@@ -21,22 +21,20 @@
 #include "Human.h"
 #include "MoveDirectionEnum.h"
 
-#define EXIT 'q'
-#define NEXT 'n'
-
 using namespace std;
 
 int main()
 {
     srand(time(NULL));
-    WinManager* winM = new WinManager(40, 160);
-    World* world = new World(winM);
-    world->organisms.push_back((Organism*)new Wolf(60, 10));
-    world->organisms.push_back((Organism*)new Wolf(60, 11));
-    world->organisms.push_back((Organism*)new Wolf(61, 10));
-    world->organisms.push_back((Organism*)new Blueberry(62, 10));
-    world->organisms.push_back((Organism*)new Milkweed(62, 12));
-    world->organisms.push_back((Organism*)new Human(63, 10));
+    // WinManager* winM = new WinManager(40, 160);
+    World* world = new World("config.json");
+    WinManager* winM = world->winM;
+    // world->organisms.push_back((Organism*)new Wolf(60, 10));
+    // world->organisms.push_back((Organism*)new Wolf(60, 11));
+    // world->organisms.push_back((Organism*)new Wolf(61, 10));
+    // world->organisms.push_back((Organism*)new Blueberry(62, 10));
+    // world->organisms.push_back((Organism*)new Milkweed(62, 12));
+    // world->organisms.push_back((Organism*)new Human(63, 10));
 
     bool isRunning = true;
     while (isRunning)
@@ -72,12 +70,15 @@ int main()
             case MoveDirectionEnum::SPECIAL:
                 world->setHumanMoveDirection(MoveDirectionEnum::SPECIAL);
                 break;
-            case EXIT:
+            case MoveDirectionEnum::EXIT:
                 endwin();
                 isRunning = false;
                 break;
-            case NEXT:
+            case MoveDirectionEnum::NEXT:
                 world->nextTurn();
+                break;
+            case MoveDirectionEnum::SAVE:
+                world->saveToFile("config.json");
                 break;
         }
     }

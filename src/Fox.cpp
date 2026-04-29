@@ -12,6 +12,10 @@ Fox::Fox(int x, int y) : Animal(3, 7, x, y, 'F')
 {
 }
 
+Fox::Fox(const json& j) : Animal(j)
+{
+}
+
 void Fox::action(World* world)
 {
     const int directions[8][2] = {{0,1}, {0,-1}, {1,0}, {-1,0}, {-1,-1}, {-1,1}, {1,-1}, {1,1}};

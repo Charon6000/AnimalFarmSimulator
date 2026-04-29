@@ -10,6 +10,10 @@ Blueberry::Blueberry(int x, int y)
 {
 }
 
+Blueberry::Blueberry(const json& j) : Plant(j)
+{
+}
+
 Organism* Blueberry::Clone()
 {
     return new Blueberry(this->x, this->y);

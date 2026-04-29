@@ -8,6 +8,10 @@ Guarana::Guarana(int x, int y)
 {
 }
 
+Guarana::Guarana(const json& j) : Plant(j)
+{
+}
+
 Organism* Guarana::Clone()
 {
     return new Guarana(this->x, this->y);

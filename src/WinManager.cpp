@@ -14,6 +14,20 @@ WinManager::WinManager(int height, int width): height(height), width(width)
 
 }
 
+WinManager::WinManager(const json& j)
+{
+    this->height = j.at("height").get<int>();
+    this->width = j.at("width").get<int>();
+
+    setMainWindow();
+
+    infoWin = new WIN(this, 0, 0 , height/8, width);
+    wbkgd(infoWin->window, COLOR_PAIR(infoColor));
+
+    playWin = new WIN(this, 0, height/8 , 7*height/8, width);
+    wbkgd(playWin->window, COLOR_PAIR(playColor));
+}
+
 void WinManager::setMainWindow()
 {
     //checking inicialization of the window (ncurses)
@@ -39,6 +53,14 @@ void WinManager::setMainWindow()
 
     //makes cursor invisible
     curs_set(0);
+}
+
+json WinManager::toJson() const
+{
+    return {
+        {"height", height},
+        {"width", width}
+    };
 }
 
 WinManager::~WinManager()
