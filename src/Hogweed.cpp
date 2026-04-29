@@ -56,6 +56,8 @@ void Hogweed::collision(Organism* other, World* world)
         other->SetAlive(false); // Hogweed kills the animal after being eaten
         this->SetAlive(false); // Hogweed dies after being eaten
         break;
+    case 'C': // Human
+        break;
     default:
         if (other->GetStrength() < this->GetStrength())
             other->SetAlive(false);

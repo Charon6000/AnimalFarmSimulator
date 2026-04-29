@@ -2,6 +2,8 @@
 #include "Organism.h"
 #include "WinManager.h"
 #include "WIN.h"
+#include "MoveDirectionEnum.h"
+#include "Human.h"
 
 World::World(WinManager* winM)
 {
@@ -86,6 +88,18 @@ void World::drawWorld()
     for(auto o : organisms)
     {
         o->draw(this);
+    }
+}
+
+void World::setHumanMoveDirection(MoveDirectionEnum direction)
+{
+    for (auto o : organisms)
+    {
+        if (o->GetCharacter() == 'C')
+        {
+            ((Human*)o)->moveDirection = direction;
+            break;
+        }
     }
 }
 

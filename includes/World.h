@@ -1,5 +1,6 @@
 #pragma once
 #include <list>
+#include "MoveDirectionEnum.h"
 using namespace std;
 
 class Organism;
@@ -16,7 +17,7 @@ public:
     ~World();
     list<Organism*> organisms;
     Organism* isColliding(int x, int y);
-
+    void setHumanMoveDirection(MoveDirectionEnum direction);
 private:
     void checkCollisions();
     void removeDeadOrganisms();

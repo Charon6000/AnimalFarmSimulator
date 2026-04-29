@@ -18,6 +18,8 @@
 #include "Guarana.h"
 #include "Blueberry.h"
 #include "Hogweed.h"
+#include "Human.h"
+#include "MoveDirectionEnum.h"
 
 #define EXIT 'q'
 #define NEXT 'n'
@@ -33,7 +35,7 @@ int main()
     world->organisms.push_back((Organism*)new Wolf(60, 11));
     world->organisms.push_back((Organism*)new Wolf(61, 10));
     world->organisms.push_back((Organism*)new Blueberry(62, 10));
-    // world->organisms.push_back((Organism*)new Hogweed(63, 10));
+    world->organisms.push_back((Organism*)new Human(10, 10, 63, 10));
 
     bool isRunning = true;
     while (isRunning)
@@ -54,6 +56,18 @@ int main()
         // --------Input segment--------
         switch(getch())
         {
+            case MoveDirectionEnum::UP:
+                world->setHumanMoveDirection(MoveDirectionEnum::UP);
+                break;
+            case MoveDirectionEnum::DOWN:
+                world->setHumanMoveDirection(MoveDirectionEnum::DOWN);
+                break;
+            case MoveDirectionEnum::LEFT:
+                world->setHumanMoveDirection(MoveDirectionEnum::LEFT);
+                break;
+            case MoveDirectionEnum::RIGHT:
+                world->setHumanMoveDirection(MoveDirectionEnum::RIGHT);
+                break;
             case EXIT:
                 endwin();
                 isRunning = false;

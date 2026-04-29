@@ -47,7 +47,7 @@ void Plant::collision(Organism* other, World* world)
 
     if(other->GetStrength() >= this->GetStrength())
         this->SetAlive(false);
-    else
+    else if(other->GetCharacter() != 'C') // Human can eat the plant without dying
         other->SetAlive(false);
     
 }

@@ -5,7 +5,7 @@ class World;
 class Animal: public Organism
 {
 public:
-    Animal(int strength, int initiative, int x, int y, char character = 'A');
+    Animal(int strength, int initiative, int x, int y, char character = 'Z');
     void action(World* world) override;
     void collision(Organism* other, World* world) override;
     void draw(World* world) override;

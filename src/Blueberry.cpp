@@ -29,6 +29,8 @@ void Blueberry::collision(Organism* other, World* world)
         other->SetAlive(false); // Blueberry kills the animal after being eaten
         this->SetAlive(false); // Blueberry dies after being eaten
         break;
+    case 'C': // Human
+        break;
     default:
         if (other->GetStrength() < this->GetStrength())
             other->SetAlive(false);
