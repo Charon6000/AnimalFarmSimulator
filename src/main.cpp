@@ -28,12 +28,13 @@ int main(int argc, char* argv[])
     srand(time(NULL));
     World* world;
     WinManager* winM;
+    // Jeżeli podano plik json to wczytujemy z jsona
     if(argc > 1)
     {
         world = new World(argv[1]);
         winM = world->winM;
     }
-    else
+    else // jesli nie to tworzymy nowy swiat i dodajemy 10 losowych organizmow
     {
         winM = new WinManager(40, 160);
         world = new World(winM);
@@ -54,7 +55,8 @@ int main(int argc, char* argv[])
         wrefresh(winM->playWin->window);
         
         // --------Input segment--------
-        world->InputManagement(getch(), isRunning);
+        char input = getch();
+        world->InputManagement(input, isRunning);
     }
     delete world;
     return 0;

@@ -83,7 +83,7 @@ World::World(string filename)
 void World::saveToFile(string filename)
 {
     ofstream file(filename);
-    file << this->toJson();
+    file << this->toJson().dump(4); //dump sprawia, że json nie jest w jednej linii
     file.close();
 }
 
@@ -234,6 +234,7 @@ void World::InputManagement(char input, bool& isRunning)
 
 void World::randomlyAddOrganism(int count)
 {
+    organisms.push_back((Organism*)new Human(winM->playWin->width / 2, winM->playWin->height / 2));
     for (size_t i = 0; i < count; i++)
     {
         int x = rand() % winM->playWin->width;
