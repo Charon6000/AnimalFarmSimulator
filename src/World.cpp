@@ -189,6 +189,18 @@ void World::drawWorld()
     {
         o->draw(this);
     }
+
+    //draws raports
+    int i = 0, j = 0;
+    for (auto  r : raports)
+    {
+        if(j >= winM->raportWin->width){
+            j=0;
+            i++;
+        }
+        mvwprintw(winM->raportWin->window, i%winM->raportWin->height, j, "%s",r.c_str());
+        j+=20;
+    }
 }
 
 void World::setHumanMoveDirection(MoveDirectionEnum direction)

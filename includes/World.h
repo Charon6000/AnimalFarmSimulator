@@ -20,6 +20,7 @@ public:
     void drawWorld();
     ~World();
     list<Organism*> organisms;
+    list<string> raports;
     Organism* isColliding(int x, int y);
     void setHumanMoveDirection(MoveDirectionEnum direction);
     void saveToFile(string filename);
