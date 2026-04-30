@@ -295,6 +295,7 @@ void World::drawRaports()
         mvwprintw(winM->raportWin->window, i%winM->raportWin->height, j, "%s",r.c_str());
         j+=20;
     }
+    raports.clear();
 }
 
 void World::drawOrganisms()

@@ -153,6 +153,7 @@ void Animal::reproduce(World* world, Organism* other)
             clone->SetX(x);
             clone->SetY(y);
             world->organisms.push_back(clone);
+            world->raports.push_back("Rozmn. " + std::string(1,this->GetCharacter()));
             return;
         }
     }

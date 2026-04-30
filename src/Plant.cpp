@@ -62,6 +62,8 @@ void Plant::spread(World* world)
         if(collidingOrg == nullptr)
         {
             world->organisms.push_back(Clone());
+            world->raports.push_back("Rozprzes. " + std::string(1,this->GetCharacter()));
+
 
             if(this->x + x>0 && this->x + x < world->winM->playWin->width)
                 this->x += x;
