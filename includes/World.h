@@ -31,5 +31,8 @@ private:
     void checkCollisions();
     void removeDeadOrganisms();
     void performActions();
+    void drawRaports();
+    void drawOrganisms();
+    void drawInfo();
     json toJson() const;
 };

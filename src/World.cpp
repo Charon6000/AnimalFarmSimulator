@@ -39,7 +39,12 @@ World::World(string filename)
 
     this->winM = new WinManager(j["winM"]);
 
-    for (const auto& orgJson : j["organisms"])
+    for(auto r: j["raports"])
+    {
+        raports.push_back(r.get<std::string>());
+    }
+
+    for (auto orgJson : j["organisms"])
     {
         // Create organisms based on JSON data
         switch (orgJson["character"].get<char>())
@@ -87,18 +92,6 @@ void World::saveToFile(string filename)
     file.close();
 }
 
-json World::toJson() const
-{
-    json organismsJson = json::array();
-    for (auto org : organisms)    {
-        organismsJson.push_back(org->toJson());
-    }
-    
-    return {
-        {"winM", winM->toJson()},
-        {"organisms", organismsJson}
-    };
-}
 
 void World::nextTurn()
 {
@@ -182,25 +175,12 @@ list<Organism*> World::sortByInitiative()
 void World::drawWorld()
 {
     // draws info
-    mvwprintw(winM->infoWin->window, 1, 1, "Hubert Witkowski 207985");
-
+    drawInfo();
     // draws each organisms from list
-    for(auto o : organisms)
-    {
-        o->draw(this);
-    }
+    drawOrganisms();
 
     //draws raports
-    int i = 0, j = 0;
-    for (auto  r : raports)
-    {
-        if(j >= winM->raportWin->width){
-            j=0;
-            i++;
-        }
-        mvwprintw(winM->raportWin->window, i%winM->raportWin->height, j, "%s",r.c_str());
-        j+=20;
-    }
+    drawRaports();
 }
 
 void World::setHumanMoveDirection(MoveDirectionEnum direction)
@@ -301,4 +281,50 @@ void World::randomlyAddOrganism(int count)
             }
         }
     }
+}
+
+void World::drawRaports()
+{
+    int i = 0, j = 0;
+    for (auto  r : raports)
+    {
+        if(j >= winM->raportWin->width){
+            j=0;
+            i++;
+        }
+        mvwprintw(winM->raportWin->window, i%winM->raportWin->height, j, "%s",r.c_str());
+        j+=20;
+    }
+}
+
+void World::drawOrganisms()
+{
+    for(auto o : organisms)
+    {
+        o->draw(this);
+    }
+}
+
+void World::drawInfo()
+{
+    mvwprintw(winM->infoWin->window, 1, 1, "Hubert Witkowski 207985");
+}
+
+json World::toJson() const
+{
+    json organismsJson = json::array();
+    for (auto org : organisms)    {
+        organismsJson.push_back(org->toJson());
+    }
+
+    json raportsJson = json::array();
+    for (auto r : raports)    {
+        raportsJson.push_back(r);
+    }
+    
+    return {
+        {"winM", winM->toJson()},
+        {"organisms", organismsJson},
+        {"raports", raportsJson},
+    };
 }
