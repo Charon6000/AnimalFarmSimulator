@@ -50,12 +50,13 @@ void Human::action(World* world)
 
 void Human::collision(Organism* other, World* world)
 {
+    world->raports.push_back("Kol. " + std::string(1,this->GetCharacter())+" " + std::string(1, other->GetCharacter()));
     if (!GetAlive() || !other || !other->GetAlive())
         return;
 
     if(other->GetStrength() < this->GetStrength())
     {
-        other->SetAlive(false);
+        other->Kill(world);
     }
     else if (isSpecialActive())
     {
@@ -69,7 +70,7 @@ void Human::collision(Organism* other, World* world)
     }
     else
     {
-        Animal::collision(other, world);
+        this->Kill(world);
     }
 }
 

@@ -21,6 +21,7 @@ Organism* Blueberry::Clone()
 
 void Blueberry::collision(Organism* other, World* world)
 {
+    world->raports.push_back("Kol. " + std::string(1,this->GetCharacter())+" " + std::string(1, other->GetCharacter()));
     if(!GetAlive() || !other || !other->GetAlive())
         return;
 
@@ -31,23 +32,23 @@ void Blueberry::collision(Organism* other, World* world)
     case 'T': // Turtle
     case 'W': // Wolf
     case 'S': // Sheep
-        other->SetAlive(false); // Blueberry kills the animal after being eaten
-        this->SetAlive(false); // Blueberry dies after being eaten
+        other->Kill(world); // Blueberry kills the animal after being eaten
+        this->Kill(world); // Blueberry dies after being eaten
         break;
     case 'C': // Human
         if(((Human*)other)->isSpecialActive())
             break;
         else
         {
-            other->SetAlive(false); // Blueberry kills the human after being eaten
-            this->SetAlive(false); // Blueberry dies after being eaten
+            other->Kill(world); // Blueberry kills the human after being eaten
+            this->Kill(world); // Blueberry dies after being eaten
         }
         break;
     default:
         if (other->GetStrength() < this->GetStrength())
-            other->SetAlive(false);
+            other->Kill(world);
         else
-            this->SetAlive(false);
+            this->Kill(world);
         break;
     }
 }

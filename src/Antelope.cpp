@@ -21,6 +21,7 @@ void Antelope::dodgeAttack(World* world)
 {
     if(rand() % 2 == 0) // 50% chance to dodge
     {
+        world->raports.push_back("Uciec. A");
         const int directions[8][2] = {{0,2}, {0,-2}, {2,0}, {-2,0}, {-2,-2}, {-2,2}, {2,-2}, {2,2}};
         for (int i = 0; i < 8; i++)
         {
@@ -34,7 +35,7 @@ void Antelope::dodgeAttack(World* world)
             }
         }
     }
-    this->SetAlive(false); // If antelope fails to dodge, it dies
+    this->Kill(world); // If antelope fails to dodge, it dies
 }
 
 Organism* Antelope::Clone()

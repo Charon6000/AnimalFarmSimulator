@@ -31,15 +31,15 @@ void Hogweed::action(World* world)
             case 'T': // Turtle
             case 'W': // Wolf
             case 'S': // Sheep
-                collidingOrg->SetAlive(false); // Hogweed kills the animal
+                collidingOrg->Kill(world); // Hogweed kills the animal
                 break;
             case 'C': // Human
                 if(((Human*)collidingOrg)->isSpecialActive())
                     break;
                 else
                 {
-                    collidingOrg->SetAlive(false); // Guarana kills the human after being eaten
-                    this->SetAlive(false); // Guarana dies after being eaten
+                    collidingOrg->Kill(world); // Guarana kills the human after being eaten
+                    this->Kill(world); // Guarana dies after being eaten
                 }
                 break;
             default:
@@ -56,6 +56,7 @@ Organism* Hogweed::Clone()
 
 void Hogweed::collision(Organism* other, World* world)
 {
+    world->raports.push_back("Kol. " + std::string(1,this->GetCharacter())+" " + std::string(1, other->GetCharacter()));
     if(!GetAlive() || !other || !other->GetAlive())
         return;
 
@@ -66,16 +67,16 @@ void Hogweed::collision(Organism* other, World* world)
     case 'T': // Turtle
     case 'W': // Wolf
     case 'S': // Sheep
-        other->SetAlive(false); // Hogweed kills the animal after being eaten
-        this->SetAlive(false); // Hogweed dies after being eaten
+        other->Kill(world); // Hogweed kills the animal after being eaten
+        this->Kill(world); // Hogweed dies after being eaten
         break;
     case 'C': // Human
         break;
     default:
         if (other->GetStrength() < this->GetStrength())
-            other->SetAlive(false);
+            other->Kill(world);
         else
-            this->SetAlive(false);
+            this->Kill(world);
         break;
     }
 }

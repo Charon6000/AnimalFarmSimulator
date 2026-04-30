@@ -30,6 +30,8 @@ void Animal::action(World* world)
 //odpowiedz na kolizje zwierzecia
 void Animal::collision(Organism* other, World* world)
 {
+    world->raports.push_back("Kol. " + std::string(1,this->GetCharacter()) + std::string(1, other->GetCharacter()));
+
     if(!GetAlive() || !other || !other->GetAlive())
         return;
 

@@ -19,6 +19,7 @@ Organism* Guarana::Clone()
 
 void Guarana::collision(Organism* other, World* world)
 {
+    world->raports.push_back("Kol. " + std::string(1,this->GetCharacter())+" " + std::string(1, other->GetCharacter()));
     if(!GetAlive() || !other || !other->GetAlive())
         return;
 
@@ -30,22 +31,22 @@ void Guarana::collision(Organism* other, World* world)
     case 'W': // Wolf
     case 'S': // Sheep
         other->SetStrength(other->GetStrength() + 3); // Increase strength by 3 for the animal
-        this->SetAlive(false); // Guarana dies after being eaten
+        this->Kill(world); // Guarana dies after being eaten
         break;
     case 'C': // Human
         if(((Human*)other)->isSpecialActive())
             break;
         else
         {
-            other->SetAlive(false); // Guarana kills the human after being eaten
-            this->SetAlive(false); // Guarana dies after being eaten
+            other->Kill(world); // Guarana kills the human after being eaten
+            this->Kill(world); // Guarana dies after being eaten
         }
         break;
     default:
         if (other->GetStrength() < this->GetStrength())
-            other->SetAlive(false);
+            other->Kill(world);
         else
-            this->SetAlive(false);
+            this->Kill(world);
         break;
     }
 }

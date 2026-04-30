@@ -24,13 +24,14 @@ void Plant::action(World* world)
 // Kolizja rosliny z innym organizmem
 void Plant::collision(Organism* other, World* world)
 {
+    world->raports.push_back("Kol. " + std::string(1,this->GetCharacter())+" " + std::string(1, other->GetCharacter()));
     if(!GetAlive() || !other || !other->GetAlive())
         return;
 
     if(other->GetStrength() >= this->GetStrength())
-        this->SetAlive(false);
+        this->Kill(world);
     else if(other->GetCharacter() != 'C') // Human can eat the plant without dying
-        other->SetAlive(false);
+        other->Kill(world);
 }
 
 // Drawing the plant on the world
