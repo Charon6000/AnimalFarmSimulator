@@ -2,6 +2,8 @@
 /build/
 /cmake-build-debug/
 /cmake-build-release/
+/.vs/
+/out/
 
 # Mac / Linux temporary files
 *.swp
