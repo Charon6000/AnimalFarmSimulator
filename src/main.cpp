@@ -32,6 +32,7 @@ int main(int argc, char* argv[])
         //Czyszczenie okien przed rysowaniem
         werase(winM->infoWin->window);
         werase(winM->playWin->window);
+        werase(winM->raportWin->window);
 
         // Rysowanie świata
         world->drawWorld();
@@ -39,6 +40,7 @@ int main(int argc, char* argv[])
         //Odświeżanie okien
         wrefresh(winM->infoWin->window);
         wrefresh(winM->playWin->window);
+        wrefresh(winM->raportWin->window);
         
         // Sczytywanie inputów
         char input = getch();
