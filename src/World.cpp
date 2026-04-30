@@ -1,10 +1,10 @@
 #include "World.h"
-#include "Organism.h"
+
 #include "WinManager.h"
 #include "WIN.h"
-#include "MoveDirectionEnum.h"
+
+#include "Organism.h"
 #include "Human.h"
-#include <fstream> 
 #include "Wolf.h"
 #include "Sheep.h"
 #include "Turtle.h"
@@ -14,6 +14,9 @@
 #include "Blueberry.h"
 #include "Hogweed.h"
 #include "Grass.h"
+#include "MoveDirectionEnum.h"
+
+#include <fstream> 
 
 
 World::World(WinManager* winM)
@@ -85,23 +88,38 @@ World::World(string filename)
     }
 }
 
-void World::saveToFile(string filename)
-{
-    ofstream file(filename);
-    file << this->toJson().dump(4); //dump sprawia, że json nie jest w jednej linii
-    file.close();
-}
-
 
 void World::nextTurn()
 {
-    raports.clear();
+    raports.clear();    
 
     performActions();
 
     checkCollisions();
 
     removeDeadOrganisms();    
+}
+
+void World::drawWorld()
+{
+    // draws info
+    drawInfo();
+    // draws each organisms from list
+    drawOrganisms();
+
+    //draws raports
+    drawRaports();
+}
+
+World::~World()
+{
+    // destructor
+    for (auto o : organisms)
+    {
+        delete o;
+    }
+
+    delete winM;
 }
 
 // Gives a colliding Organism
@@ -174,17 +192,6 @@ list<Organism*> World::sortByInitiative()
     return sortedList;
 }
 
-void World::drawWorld()
-{
-    // draws info
-    drawInfo();
-    // draws each organisms from list
-    drawOrganisms();
-
-    //draws raports
-    drawRaports();
-}
-
 void World::setHumanMoveDirection(MoveDirectionEnum direction)
 {
     for (auto o : organisms)
@@ -197,15 +204,11 @@ void World::setHumanMoveDirection(MoveDirectionEnum direction)
     }
 }
 
-World::~World()
+void World::saveToFile(string filename)
 {
-    // destructor
-    for (auto o : organisms)
-    {
-        delete o;
-    }
-
-    delete winM;
+    ofstream file(filename);
+    file << this->toJson().dump(4); //dump sprawia, że json nie jest w jednej linii
+    file.close();
 }
 
 void World::InputManagement(char input, bool& isRunning)
