@@ -33,7 +33,8 @@ public:
     int SetX(int x);
     int SetY(int y);
     int SetAlive(bool alive);
-
+    
+    void Kill(World* world);
     json toJson() const;
 
 protected:

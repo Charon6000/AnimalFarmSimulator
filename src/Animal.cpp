@@ -46,17 +46,17 @@ void Animal::collision(Organism* other, World* world)
         {
             ((Antelope*)other)->dodgeAttack(world);
             if (!other->GetAlive())
-                other->SetAlive(false);
+                other->Kill(world);
         }
         else
-            this->SetAlive(false);
+            this->Kill(world);
         break;
 
     case 'T': // Turtle
         if (other->GetStrength() < this->GetStrength())
         {
             if (!((Turtle*)other)->dodgedAttack(this))
-                other->SetAlive(false);
+                other->Kill(world);
             else
             {
                 this->SetX(this->exX);
@@ -64,46 +64,29 @@ void Animal::collision(Organism* other, World* world)
             }
         }
         else
-            this->SetAlive(false);
+            this->Kill(world);
         break;
-
-    case 'F': // Fox
-        if (other->GetStrength() < this->GetStrength())
-        {
-            other->SetAlive(false);
-        }
-        else
-            this->SetAlive(false);
-        break;   
 
     case 'R': // Guarana
         this->SetStrength(this->GetStrength() + 3);
         break;
 
     case 'B': // Blueberry
-        other->SetAlive(false);
-        this->SetAlive(false);
+        other->Kill(world);
+        this->Kill(world);
         break;
 
     case 'C': // Human
         if(((Human*)other)->isSpecialActive())
             break;
 
-        if (other->GetStrength() < this->GetStrength())
-        {
-            other->SetAlive(false);
-        }
-        else 
-            this->SetAlive(false);
-        break;
-
     default:
         if (other->GetStrength() < this->GetStrength())
         {
-            other->SetAlive(false);
+            other->Kill(world);
         }
         else
-            this->SetAlive(false);
+            this->Kill(world);
         break;
     }
 }

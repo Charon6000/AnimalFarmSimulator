@@ -1,6 +1,7 @@
 #include "Organism.h"
 #include "ncurses.h"
 #include "nlohmann/json.hpp"
+#include "World.h"
 using json = nlohmann::json;
 
 // Zwykły konstrutor organizmu
@@ -103,6 +104,12 @@ int Organism::SetAlive(bool alive)
 {
     this->alive = alive;
     return this->alive;
+}
+
+void Organism::Kill(World* world)
+{
+    world->raports.push_back("Zab. " + std::string(1,this->GetCharacter()));
+    this->SetAlive(false);
 }
 
 json Organism::toJson() const
