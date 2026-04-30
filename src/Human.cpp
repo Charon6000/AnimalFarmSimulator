@@ -44,8 +44,13 @@ void Human::action(World* world)
     default:
         break;
     }
-
+    
     specialTurns--;
+
+    if(isSpecialActive())
+        world->raports.push_back("Um. Cz. ON");
+    else
+        world->raports.push_back("Um. Cz. OFF");
 }
 
 void Human::collision(Organism* other, World* world)

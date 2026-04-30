@@ -198,6 +198,11 @@ void World::setHumanMoveDirection(MoveDirectionEnum direction)
     {
         if (o->GetCharacter() == 'C')
         {
+            if(direction == MoveDirectionEnum::SPECIAL)
+            {
+                ((Human*)o)->setSpecial();
+                break;
+            }
             ((Human*)o)->moveDirection = direction;
             break;
         }
